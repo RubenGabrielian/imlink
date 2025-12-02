@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="hy">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Moments - Ամենահամեղ տորթերը Երևանում</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #FDFBF7;
+            --soft-pink: #FFC0CB;
+            --dark-chocolate: #4A3B32;
+            --white: #FFFFFF;
+            --shadow: rgba(74, 59, 50, 0.1);
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--cream);
+            color: var(--dark-chocolate);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, var(--soft-pink) 0%, #FFE4E1 100%);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+
+        .logo-container {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px var(--shadow);
+            overflow: hidden;
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .logo-placeholder {
+            font-size: 48px;
+            color: var(--soft-pink);
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--dark-chocolate);
+            margin-bottom: 10px;
+        }
+
+        .bio {
+            font-size: 16px;
+            color: var(--dark-chocolate);
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .call-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--dark-chocolate);
+            color: var(--white);
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 4px 10px var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .call-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px var(--shadow);
+        }
+
+        /* Products Grid */
+        .products-section {
+            margin-bottom: 40px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        /* Product Card */
+        .product-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px var(--shadow);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            background-color: var(--cream);
+            border-radius: 20px 20px 0 0;
+            display: block;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--dark-chocolate);
+            margin-bottom: 8px;
+        }
+
+        .product-description {
+            font-size: 14px;
+            color: var(--dark-chocolate);
+            opacity: 0.8;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .product-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--soft-pink);
+            margin-bottom: 15px;
+        }
+
+        .whatsapp-button {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: #25D366;
+            color: var(--white);
+            padding: 14px 20px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: 'Nunito', sans-serif;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .whatsapp-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        .whatsapp-button:active {
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--dark-chocolate);
+            opacity: 0.7;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .social-link {
+            color: var(--dark-chocolate);
+            font-size: 24px;
+            transition: transform 0.2s, color 0.2s;
+        }
+
+        .social-link:hover {
+            transform: scale(1.2);
+            color: var(--soft-pink);
+        }
+
+        .copyright {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        /* Desktop Responsive */
+        @media (min-width: 768px) {
+            .container {
+                max-width: 1200px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            header {
+                padding: 40px 30px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .bio {
+                font-size: 18px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo-container">
+                <div class="logo-placeholder">
+                    <i class="fas fa-birthday-cake"></i>
+                </div>
+            </div>
+            <h1>Աննա տորթեր</h1>
+            <p class="bio">Քո երազանքների տորթը կգտնես մեզ մոտ🩷
+                Անհատական մոտեցում յուրաքանչյուր պատվերին🥰։</p>
+            <a href="tel:+37477052027" class="call-button">
+                <i class="fas fa-phone"></i>
+                Զանգահարել
+            </a>
+        </header>
+
+        <!-- Products Section -->
+        <section class="products-section">
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be dynamically inserted here -->
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="social-links">
+                <a href="https://instagram.com" target="_blank" class="social-link" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://facebook.com" target="_blank" class="social-link" aria-label="Facebook">
+                    <i class="fab fa-facebook"></i>
+                </a>
+                <a href="https://wa.me/37499000000" target="_blank" class="social-link" aria-label="WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+            <p class="copyright">&copy; 2024 Sweet Moments. Բոլոր իրավունքները պաշտպանված են.</p>
+        </footer>
+    </div>
+
+    <script>
+        // WhatsApp Phone Number
+        const PHONE_NUMBER = '37477052027';
+
+        // Products Array
+        const products = [
+            {
+                id: 1,
+                name: 'Հարսանեկան տորթ',
+                description: 'Շքեղ,նուրբ և տպավորիչ…❤️❤️ Դե համի մասին էլ կլռեմ🥰😍😍😍։',
+                price: 150000,
+                image: 'https://scontent.cdninstagram.com/v/t51.82787-15/587555820_18350659333205947_7879078239493854186_n.jpg?stp=dst-jpegr_e35_tt6&_nc_cat=104&ig_cache_key=Mzc3Mjk1OTMwOTgzMjE4MTY2Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjE0NDB4MTc4MS5oZHIuQzMifQ%3D%3D&_nc_ohc=ju-3XaK-7XoQ7kNvwFXOsCR&_nc_oc=AdmaQ2qDwEtFZ_8AIO7L9FsxuwZCX1ZtceTgb7yRnJz9p0Bm7JXlHMLFY8a5ALdata4&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=4DxlUqsxZNGfVCjQnc9g4g&oh=00_Afntw9mHvR8o3YLtuzZLPhu_Rh9PdNZIoFpJs_tMJFXpcQ&oe=6934B772'
+            },
+            {
+                id: 2,
+                name: 'Berry Cheesecake',
+                description: 'Առատությունը փոխում է թե’ տեսքը,թե’ համը ,թե’ գինը։ Այնպես որ արռեք ճշտելուց չմոռանաս առատությունն էլ նայես🫰😍։',
+                price: 18000,
+                image: 'https://scontent.cdninstagram.com/v/t51.82787-15/572860609_18347100448205947_4942945099152634087_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&ig_cache_key=Mzc1Nzc2NTY0MDU5ODU4NjA4NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjE0NDB4MTQ0MC5zZHIuQzMifQ%3D%3D&_nc_ohc=8lOqPlOde1wQ7kNvwFAgLbI&_nc_oc=AdnnG1yuQCabM_ewcGhi8mIOAR-lPlLVx3iXQ0aBU2bn7Yu2Nj7njQ4CaHfdFGzoG7o&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=L7yyENGpGWQbsO45ekD-pg&oh=00_Afn1A1ModgNv-ODDSETRcBcbOBWqtpA1Hvp9IJt_VLlfmQ&oe=6934BC21'
+            },
+            {
+                id: 3,
+                name: 'Napoleon',
+                description: 'Իհարկե նկարով անհնար է փոխանցել այն շքեղությունը ինչը իրականում կար,բայց նկարից էլ պարզ է դառնում,թե ինչքան մեծ է և ինչ հսկայական աշխատանք է տարված։🥰🥰։',
+                price: 12000,
+                image: 'https://scontent.cdninstagram.com/v/t51.82787-15/580897108_18349509019205947_6370879698646747644_n.jpg?stp=dst-jpegr_e35_tt6&_nc_cat=107&ig_cache_key=Mzc2NDkwNjU2ODc0NDQ2ODU0MA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjE0NDB4MTQ1OC5oZHIuQzMifQ%3D%3D&_nc_ohc=ZZgafeJ37d0Q7kNvwFumJQk&_nc_oc=AdkHcpI5KcVMfkxEiScMt2Mgre2nsEn6AekSHNgsdU6U3TEhwdijdxfvqNpeBMnWg-g&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=_A-NZDj5MHVKpbyNwgrFnw&oh=00_AflbcUtbL_sRknlBDhnXyQzl8_UbkVIZ0zWwg6YTUm4XGg&oe=6934BB81'
+            },
+            {
+                id: 4,
+                name: 'Macarons Set',
+                description: 'Հարսանեկան տորթ',
+                price: 20000,
+                image: 'https://scontent.cdninstagram.com/v/t51.82787-15/570877485_18345518830205947_3249526775961681812_n.jpg?stp=dst-jpegr_e35_tt6&_nc_cat=105&ig_cache_key=Mzc1MDQ3NzQ2NDg0MjU0MzgwNA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjE0NDB4MTQ0MC5oZHIuQzMifQ%3D%3D&_nc_ohc=Y-f6KEVS1jYQ7kNvwFH2CYA&_nc_oc=Adnkw8d1TUn_3hGbjVo7xpnv66cAw4QJIVqDGv2RYQipc2Na-0Yl2_YFHUPvz0f1EY4&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=Md91tw4Ma5QJ6fXV3hPoew&oh=00_AfmyQABE3WhYeT2NXV7TvpsgXzeBMXC8stJNE1xUQ1lePw&oe=6934B424'
+            },
+        ];
+
+        // Function to generate WhatsApp message
+        function generateWhatsAppMessage(product) {
+            const message = `Բարև ձեզ! 🍰 Ցանկանում եմ պատվիրել:
+
+            Ապրանք: ${product.name}
+            Գին: ${product.price} ֏
+
+            Խնդրում եմ կմանրամասնեք:`;
+
+            return encodeURIComponent(message);
+        }
+
+        // Function to create product card
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+
+            const whatsappMessage = generateWhatsAppMessage(product);
+            const whatsappUrl = `https://wa.me/${PHONE_NUMBER}?text=${whatsappMessage}`;
+
+            card.innerHTML = `
+                <img src="${product.image}" alt="${product.name}" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h2 class="product-title">${product.name}</h2>
+                    <p class="product-description">${product.description}</p>
+                    <div class="product-price">${product.price.toLocaleString()} ֏</div>
+                    <a href="${whatsappUrl}" target="_blank" class="whatsapp-button">
+                        <i class="fab fa-whatsapp"></i>
+                        Պատվիրել WhatsApp-ով
+                    </a>
+                </div>
+            `;
+
+            return card;
+        }
+
+        // Function to render products
+        function renderProducts() {
+            const productsGrid = document.getElementById('productsGrid');
+
+            products.forEach(product => {
+                const card = createProductCard(product);
+                productsGrid.appendChild(card);
+            });
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+        });
+    </script>
+</body>
+
+</html>
